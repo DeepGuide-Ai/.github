@@ -1,0 +1,125 @@
+name: Risk Register Entry
+description: Create a new risk entry for the SOC 2 risk register
+title: "[Risk] "
+labels: ["risk"]
+body:
+  - type: input
+    id: risk_statement
+    attributes:
+      label: Risk statement
+      description: Describe the risk clearly as a sentence
+      placeholder: Critical vulnerabilities may remain unresolved in production
+    validations:
+      required: true
+
+  - type: input
+    id: affected_system
+    attributes:
+      label: Affected system or repo
+      placeholder: screenata-api / production / shared auth
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Security
+        - Availability
+        - Change Management
+        - Access Control
+        - Vendor
+        - Compliance
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: likelihood
+    attributes:
+      label: Likelihood
+      options:
+        - Low
+        - Medium
+        - High
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      options:
+        - Low
+        - Medium
+        - High
+    validations:
+      required: true
+
+  - type: dropdown
+    id: risk_rating
+    attributes:
+      label: Risk rating
+      options:
+        - Low
+        - Medium
+        - High
+        - Critical
+    validations:
+      required: true
+
+  - type: textarea
+    id: existing_controls
+    attributes:
+      label: Existing controls
+      placeholder: MFA enforced, branch protection enabled, weekly dependency scan
+
+  - type: textarea
+    id: mitigation_plan
+    attributes:
+      label: Mitigation plan
+      placeholder: Patch critical issues within 7 days and review weekly
+    validations:
+      required: true
+
+  - type: input
+    id: owner
+    attributes:
+      label: Risk owner
+      placeholder: CTO
+    validations:
+      required: true
+
+  - type: input
+    id: target_date
+    attributes:
+      label: Target resolution date
+      placeholder: 2026-03-31
+
+  - type: input
+    id: review_date
+    attributes:
+      label: Review date
+      placeholder: 2026-03-11
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - Open
+        - In Progress
+        - Accepted
+        - Mitigated
+        - Closed
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence_links
+    attributes:
+      label: Evidence or links
+      placeholder: PR link, scan report, policy link, ticket link
